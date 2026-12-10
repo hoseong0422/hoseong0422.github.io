@@ -72,6 +72,7 @@
 											<li>Kafka, Kafka Connect, Elasticsearch 기반 로그 적재와 운영 안정화</li>
 											<li>Airflow와 Embulk 배치 운영, GKE 워크로드 리소스 조정</li>
 											<li>BigQuery 분석 프로젝트와 그룹 권한 관리, 사내 MCP 개발</li>
+											<li>PR 변경 이유와 개발 맥락을 기록하는 플랫폼, MCP 검색 도구 구축</li>
 											<li>OpenTelemetry와 ClickStack 기반 관측 환경 구축</li>
 										</ul>
 									</div>
@@ -108,6 +109,17 @@
 										<ul class="resume-list mb-2">
 											<li>쿼리의 기본 프로젝트를 보정하고 90일치를 재적재해 컬럼 출처 추적률 20.9%에서 88.0%로 개선</li>
 											<li>중단된 파이프라인 4개를 발견해 일부 오류 수정과 리소스 정리, 미사용 예약쿼리 후보 38개 확인</li>
+										</ul>
+									</div>
+								</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/13-development-context" class="theme-link">PR 변경 이유를 기록하고 검색하는 개발 맥락 플랫폼</a></h4>
+									<div class="item-content">
+										<p class="mb-2">머지된 PR의 변경 이유와 결정 이력, 운영 주의사항을 정리하고 동료와 AI 에이전트가 MCP로 검색하는 플랫폼을 설계하고 운영했습니다. 근거가 부족한 내용은 별도로 표시하고, 작성자가 보강할 수 있도록 구성했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>GitHub PR 수집, 맥락 생성, 검색 UI와 MCP 조회 기능 개발</li>
+											<li>한국어 검색을 개선하고 맥락 66건, 평가 질의 25개에서 Recall@5 0.96, MRR 0.94 확인</li>
+											<li>개인 동의 기반 세션 발췌와 민감값 마스킹, 회사 계정 인증 적용</li>
 										</ul>
 									</div>
 								</div>
@@ -170,6 +182,7 @@
 										<li class="mb-2">Kafka/Kafka Connect/Kafka REST/Kafka-UI</li>
 										<li class="mb-2">Embulk/Redash</li>
 										<li class="mb-2">Jenkins/Airflow/DuckDB</li>
+										<li class="mb-2">SQLite(WAL, FTS5)/BM25</li>
 										<li class="mb-2">ArgoCD/HELM/MySQL/KEDA</li>
 										<h6 class="gcp-skills">GCP</h6>
 										<li class="mb-2">BigQuery/GCS/Looker Studio/Cloud Build</li>
