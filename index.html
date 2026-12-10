@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="ko"> 
 <head>
 	<title>안녕하세요. 데이터 엔지니어 이호성입니다.</title>
 	
@@ -67,98 +67,97 @@
 										
 									</div>
 									<div class="item-content">
-										<p>데브옵스팀의 데이터 엔지니어로서 데이터 인프라를 관리하고 NBT의 모든 서비스에서 발생하는 로그 데이터를 Kafka-Cluster로 수집하고 ELK Stack을 활용한 실시간 분석, 모니터링, BigQuery와 Redash 활용한 분석 환경을 제공합니다.</p>
+										<p>데브옵스팀의 데이터 엔지니어로서 로그 수집과 데이터 적재, 분석 환경을 운영합니다. 파이프라인 이관과 배치 리소스 조정부터 데이터 접근 권한, 사내 MCP와 관측 플랫폼까지 담당하고 있습니다.</p>
 										<ul class="resume-list">
-											<li>데이터 플랫폼 인프라 관리 (Kafka Cluster, ES Cluster 등)</li>
-											<li>VM 환경, GKE 환경 각 서비스에서 발생하는 로그 수집 (Logstash, Fluent-Bit, Vector 활용)</li>
-											<li>Embulk를 통한 DB -> Bigquery 데이터 로드</li>
-											<li>ELK, Bigquery, Redash를 활용한 분석 환경 제공</li>
+											<li>Kafka, Kafka Connect, Elasticsearch 기반 로그 적재와 운영 안정화</li>
+											<li>Airflow와 Embulk 배치 운영, GKE 워크로드 리소스 조정</li>
+											<li>BigQuery 분석 프로젝트와 그룹 권한 관리, 사내 MCP 개발</li>
+											<li>OpenTelemetry와 ClickStack 기반 관측 환경 구축</li>
 										</ul>
 									</div>
 								</div><!--//item-->
 							</section><!--//work-section-->
 
 							
-							<section class="project-section py-3">
-								<h3 class="text-uppercase resume-section-heading mb-4">Projects</h3>
-								<div class="item mb-3">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/01-streaming-log-pipeline/VM" class="theme-link">데이터 파이프라인 마이그레이션 및 안정화</a>
-										</h4>
-									</div>
+							<section class="project-section py-3" aria-labelledby="projects-heading">
+								<h3 id="projects-heading" class="text-uppercase resume-section-heading mb-3">Projects</h3>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/10-logstash-kafka-connect-migration" class="theme-link">Logstash에서 Kafka Connect로 로그 적재 이관</a></h4>
 									<div class="item-content">
-										<p>리전 간 통신 비용과 로그 유실 문제를 해결하기 위해 기존 데이터 파이프라인 구조를 전면 재정비하고 마이그레이션을 수행하였습니다.</p>
-										<p>Kafka 클러스터 증설 및 버전 업그레이드를 통해 로그 유실 문제를 해결하고, Logstash 서버 통합, Kafka LZ4 압축 적용, ES 클러스터 통합으로 운영 비용과 관리 포인트를 줄였습니다. 또한 로그 로테이션에 따른 유실 케이스를 분석·검증하여 안정적인 로그 수집 체계를 구축하였습니다.</p>
+										<p class="mb-2">VM에 흩어진 Logstash 적재 설정을 GKE의 Kafka Connect와 GitOps로 옮겼습니다. 기존 데이터 형식을 맞추는 Java SMT를 개발하고, 실패 레코드를 DLQ에 보존해 원인 확인 후 재처리하도록 구성했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>SMT 테스트 685개와 최대 토픽 549만 건 병행 대조로 기존 출력과 정합성 검증</li>
+											<li>7개 장애 시나리오에서 유실 0건, 저장소 문서 중복 0건 확인</li>
+										</ul>
 									</div>
 								</div>
-								<div class="item mb-3">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/01-streaming-log-pipeline/k8s" class="theme-link">GKE 로그 파이프라인 구축 및 안정화</a>
-										</h4>
-										</div>
-										<div class="item-content">
-											<p>기존 Cloud Logging → Pub/Sub → Vector(Deployment) 구조를 개선하여, 불필요한 Managed 서비스 비용을 줄이고 GKE 노드의 컨테이너 로그를 Vector Agent(DaemonSet)가 파일에서 직접 수집해 Kafka로 전송하는 구조로 전환하였습니다. App of Apps로 관리되지 않는 서비스는 공식 Vector chart를 포함한 Umbrella Helm chart를 직접 구성했습니다.</p>
-											<p>로그 버스트 상황에서 Kubernetes Log Source가 Log Rotate 전에 파일을 모두 읽지 못해 누락되는 문제를 확인하여 File Source로 변경했습니다. <code>/var/log/pods/</code>의 로테이트된 일반 로그는 수집하되 <code>.gz</code>·<code>.tmp</code> 파일은 제외하고, checkpoint·디스크 버퍼·graceful shutdown을 적용해 재시작과 전송 지연 상황의 유실 가능성을 줄였습니다.</p>
-										</div>
-									</div><!--//item-->
-								<div class="item">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/02-bigquery-management" class="theme-link">BigQuery 적재 및 운영</a>
-										</h4>
-									</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/12-airflow3-migration" class="theme-link">Airflow 배치 플랫폼 고도화와 리소스 최적화</a></h4>
 									<div class="item-content">
-										<p>BigQuery 기반 데이터 적재 및 운영 환경에서 권한 과다 부여, 스키마 불일치, 운영 관리 부재로 발생하던 문제를 해결하기 위한 관리 체계를 구축하였습니다.</p>
-										<p>Scheduled Query 편집을 위해 BigQuery Admin 권한이 필요했던 기존 구조를 개선하여, 최소 권한 원칙에 기반한 Custom IAM Role을 설계·적용하였으며, MySQL → BigQuery 적재 과정에서 발생하던 타입 불일치 이슈를 정리하여
-    										안정적인 데이터 적재 기준을 문서화하였습니다. 또한 조회되지 않는 테이블 및 샤딩 테이블을 식별하는 운영 관리 SQL을 작성하여 BigQuery 스토리지 및 운영 비용 관리 효율을 개선하였습니다.</p>
-								</div><!--//item-->								
-								<div class="item">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/04-security-redash-export-control" class="theme-link">Redash 이슈 조치 및 특정 테이블 조회 시 Export 기능 제한</a>
-										</h4>
-									</div>
-									<div class="item-content">
-										<p>Redis 노드 이동으로 인해 발생하는 Redash 워커 통신 장애를 해결하고, 개인정보 보호를 위해 특정 테이블의 쿼리 결과 Export 기능을 제한하였습니다.</p>
-										<p>Redis 노드 이동 시 워커와의 통신이 단절되는 원인을 분석하여 health check 설정을 개선함으로써 문제를 해결하였습니다. 또한 Redash를 개인정보처리 시스템으로 분류하지 않기 위해 개인정보를 포함한 테이블 조회 시 데이터 Export를 차단하도록 프론트엔드 및 백엔드 코드를 커스터마이징하였으며, 수정된 오픈소스를 기반으로 구성원들이 사용하는 Redash 환경을 안정적으로 운영하고 있습니다.</p>
-									</div>
-								</div><!--//item-->
-								<div class="item mb-3">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/05-airflow-embulk-migration" class="theme-link">DB → BigQuery 배치 전환 (Jenkins → Airflow)</a>
-										</h4>
-									</div>
-									<div class="item-content">
-										<p>Jenkins 기반 Embulk 배치 작업을 GKE 환경의 Airflow(KubernetesPodOperator)로 전환하여 데이터 적재 파이프라인의 확장성과 운영 효율을 개선하였습니다.</p>
-										<p>Embulk 실행 환경을 Docker 이미지로 표준화하고, DB 및 BigQuery 인증 정보를 Airflow Connection과 Kubernetes Secret으로 분리하여 보안을 강화하였습니다. 테이블별 리소스 요구사항에 따라 Pod 리소스를 동적으로 조절하고, 배치 간 의존성 관리 및 백필 수행이 가능한 구조로 개선하였습니다.</p>
-									</div>
-								</div>								
-								<div class="item mb-3">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/06-ax" class="theme-link">AI Transformation (AX) · Claude Team Plan &amp; Custom MCP</a>
-										</h4>
-									</div>
-									<div class="item-content">
-										<p>사내 AX를 지원하기 위해 Claude Team Plan을 공식 AI 도구로 도입하고, 개발자·비개발자가 허용된 범위에서 문서와 분석 데이터를 하나의 업무 채널에서 사용할 수 있도록 Custom MCP를 구축했습니다.</p>
-										<p>Google Sheets MCP는 Shared Drive allowlist·사용자 OAuth·문서 ID 검증으로 편집 범위를 제한하고, BigQuery MCP는 MCP 전용 프로젝트·허용된 View·SELECT-only 계약으로 원천 데이터 접근을 분리했습니다. Discovery MCP는 <code>asset_id</code>와 Lineage로 데이터 자산·변환 흐름을 탐색하고 MCP Apps(Prefab UI)로 제공했습니다.</p>
+										<p class="mb-2">Jenkins 기반 Embulk 배치를 Airflow로 전환한 뒤, Airflow 2.11의 활성 DAG 63개를 Airflow 3로 이관했습니다. 성공 상태로 끝나는 0행 적재를 찾아 수정하고, 메모리 요청량과 Pool 대기 시간을 분석해 배치 리소스를 조정했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>신규 2개를 포함한 DAG 65개로 전환하고 이후 48시간 동안 실패 0건 확인</li>
+											<li>9월 15~16일 비교에서 node-hours 약 10% 감소, 태스크/node-hour 약 37% 증가</li>
+										</ul>
 									</div>
 								</div>
-								<div class="item mb-3">
-									<div class="item-heading row align-items-center mb-2">
-										<h4 class="item-title col-12 col-md-6 col-lg-8 mb-2 mb-md-0">
-											<a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/07-litellm-cloudsql-migration" class="theme-link">LiteLLM 기반 Vertex AI LLM API 플랫폼</a>
-										</h4>
-									</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/08-discovery-mcp" class="theme-link">데이터 카탈로그와 리니지 탐색 플랫폼</a></h4>
 									<div class="item-content">
-										<p>사내 서비스가 Vertex AI LLM API를 직접 호출하지 않도록 LiteLLM을 GKE에 배포하여 중앙 Proxy로 구성했습니다. 팀·기능별 Virtual Key와 개발 30일·운영 1년 수명 정책으로 호출 주체와 비용 책임을 분리했습니다.</p>
-										<p>Cloud SQL PostgreSQL 이전과 PgBouncer를 적용해 LiteLLM 운영 데이터를 안정화하고, 최대 100개까지 증가하던 DB 연결을 40개 미만으로 유지했습니다. Cloud Armor·IAP 접근 경계와 멀티 리전 fallback도 운영 경계에 포함했습니다.</p>
+										<p class="mb-2">BigQuery, MySQL, 배치 설정과 로그 파이프라인 메타데이터를 수집해 데이터의 출처와 사용처를 연결했습니다. Claude에서 검색과 리니지 탐색을 할 수 있도록 Discovery MCP와 MCP Apps UI를 개발했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>쿼리의 기본 프로젝트를 보정하고 90일치를 재적재해 컬럼 출처 추적률 20.9%에서 88.0%로 개선</li>
+											<li>중단된 파이프라인 4개를 발견해 일부 오류 수정과 리소스 정리, 미사용 예약쿼리 후보 38개 확인</li>
+										</ul>
 									</div>
 								</div>
-							</section><!--//project-section-->	
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/06-ax" class="theme-link">비개발자용 데이터 접근 플랫폼과 사내 MCP</a></h4>
+									<div class="item-content">
+										<p class="mb-2">Claude Team Plan 도입과 함께 분석 전용 BigQuery 프로젝트와 그룹 기반 권한 모델을 설계했습니다. BigQuery, Google 문서, 데이터 카탈로그, Jira/Confluence, 사내 위키를 연결하는 MCP 서버 5종을 개발하고 운영했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>운영 프로젝트의 비개발 그룹 BigQuery 롤 29건을 회수하고 승인된 뷰와 데이터셋 ACL로 접근 범위 분리</li>
+											<li>MCP 감사 로그와 BigQuery 실행 정보를 96.2% 매칭해 사용자와 쿼리별 사용량 분석</li>
+										</ul>
+									</div>
+								</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/11-observability-platform" class="theme-link">OpenTelemetry 기반 관측 플랫폼 구축과 안정화</a></h4>
+									<div class="item-content">
+										<p class="mb-2">Kubernetes와 VM 27대의 로그, 메트릭, 이벤트를 OpenTelemetry와 ClickStack으로 모았습니다. 운영 스택을 이관하고, 중복 수집과 라벨 오류를 정리하면서 ClickHouse의 메모리 초과와 TTL 삭제 실패 원인을 분석해 조치했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>로그 중복 적재를 대조 기준 2~3배에서 1배로 줄이고, 매일 실패하던 알림 평가 23개를 조치 후 0개로 개선</li>
+											<li>대시보드 8개와 알림 37개, 운영 인계 문서와 런북 구성</li>
+										</ul>
+									</div>
+								</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/01-streaming-log-pipeline/k8s" class="theme-link">GKE 로그 파이프라인 구축과 안정화</a></h4>
+									<div class="item-content">
+										<p class="mb-2">Cloud Logging과 Pub/Sub을 거치던 수집 경로를 GKE 노드의 로그 파일을 Vector Agent가 직접 읽는 구조로 바꿨습니다. App of Apps 관리 밖의 서비스에는 공식 Vector chart를 포함한 Umbrella Helm chart를 구성했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>File Source로 로테이트 파일을 추적하고 checkpoint, 디스크 버퍼, 종료 유예 시간을 적용해 재시작과 전송 지연에 대비</li>
+										</ul>
+									</div>
+								</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/07-litellm-cloudsql-migration" class="theme-link">LiteLLM 기반 LLM API 플랫폼 운영</a></h4>
+									<div class="item-content">
+										<p class="mb-2">LiteLLM을 GKE에 배포해 서비스의 LLM API 호출을 모으고 팀, 기능별 Virtual Key로 사용량과 비용을 구분했습니다. Cloud SQL 이전 후 PgBouncer를 도입해 DB 연결 수를 40개 미만으로 유지했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>Cloud Armor와 IAP로 호출 경로별 접근을 통제하고 KEDA 스케일링과 멀티 리전 fallback 적용</li>
+										</ul>
+									</div>
+								</div>
+							</section><!--//project-section-->
+							<section class="project-section py-3" aria-labelledby="other-projects-heading">
+								<h3 id="other-projects-heading" class="text-uppercase resume-section-heading mb-3">Other Projects</h3>
+								<ul class="resume-list">
+									<li class="mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/01-streaming-log-pipeline/VM" class="theme-link">VM 로그 파이프라인 개선</a>: 리전 간 통신 경로를 정리하고 Logstash 서버 통합, 로그 로테이션 유실 분석과 검증 수행</li>
+									<li class="mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/02-bigquery-management" class="theme-link">BigQuery 적재와 운영 관리</a>: 최소 권한 IAM 롤 설계, MySQL 타입 매핑 가이드와 미사용 테이블 점검 SQL 정리</li>
+									<li class="mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/04-security-redash-export-control" class="theme-link">Redash 개인정보 Export 제어</a>: SQL 파싱과 정책 검사로 개인정보 테이블의 다운로드를 백엔드에서 차단</li>
+								</ul>
+							</section><!--//other-projects-section-->	
 						</div><!--//resume-main-->
 						<aside class="resume-aside col-12 col-lg-4 col-xl-3 px-lg-4 pb-lg-4">
 							<section class="skills-section py-3">
@@ -166,20 +165,23 @@
 								<div class="item">
 									<h4 class="item-title">Technical</h4>
 									<ul class="list-unstyled resume-skills-list">
-										<li class="mb-2">Python<li>
+										<li class="mb-2">Python, Java(SMT)</li>
 										<li class="mb-2">ELK/FluentD/Fluent-Bit/Vector</li>
-										<li class="mb-2">Kafka/Kafka Rest/Kafka-UI</li>
+										<li class="mb-2">Kafka/Kafka Connect/Kafka REST/Kafka-UI</li>
 										<li class="mb-2">Embulk/Redash</li>
 										<li class="mb-2">Jenkins/Airflow/DuckDB</li>
-										<li class="mb-2">ArgoCD/HELM/MySQL/Keda</li>
+										<li class="mb-2">ArgoCD/HELM/MySQL/KEDA</li>
 										<h6 class="gcp-skills">GCP</h6>
 										<li class="mb-2">BigQuery/GCS/Looker Studio/Cloud Build</li>
 										<li class="mb-2">GKE/GCP PubSub/Artifact Registry</li>
 										<h6 class="gcp-skills">AI / AX</h6>
 										<li class="mb-2">Claude Team Plan/MCP/MCP Apps</li>
 										<li class="mb-2">FastMCP/FastAPI/OAuth 2.0/PKCE</li>
+										<h6 class="gcp-skills">Observability</h6>
+										<li class="mb-2">OpenTelemetry/ClickStack/ClickHouse</li>
 										<h6 class="gcp-skills">LLM Platform</h6>
 										<li class="mb-2">LiteLLM/Vertex AI/Gemini API</li>
+										<li class="mb-2">Cloud SQL/PostgreSQL/PgBouncer</li>
 										<h6 class="gcp-skills">AWS</h6>
 										<li class="mb-2">Lambda/SES/SNS</li>
 										<li class="mb-2">Athena/ElasticBeanstalk</li>
@@ -188,7 +190,7 @@
 									<div class="item">
 										<h4 class="item-title">Professional</h4>
 										<ul class="list-unstyled resume-skills-list">
-											<li class="mb-2">Team player<li>
+											<li class="mb-2">Team player</li>
 											<li class="mb-2">Strong problem solver</li>
 											</ul>
 										</div><!--//item-->
