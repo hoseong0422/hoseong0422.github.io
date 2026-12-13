@@ -7,6 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="데이터 엔지니어 이호성의 포트폴리오. Kafka Connect·Airflow 파이프라인 운영, BigQuery 데이터 모델과 권한 설계, 사내 MCP 구축 경험과 공개 코드를 소개합니다.">
 	<link rel="shortcut icon" href="favicon.ico"> 
 	
 	<!-- Google Fonts -->
@@ -35,8 +36,8 @@
 						</div><!--//resume-title-->
 						<div class="resume-contact col-12 col-md-6 col-lg-4 col-xl-3">
 							<ul class="list-unstyled mb-0">
-								<li class="mb-2"><i class="fas fa-phone-square fa-fw fa-lg me-2 "></i><a class="resume-link" href="tel:#">010 7166 2354</a></li>
-								<li class="mb-2"><i class="fas fa-envelope-square fa-fw fa-lg me-2"></i><a class="resume-link" href="mailto:#">hoseong0422@gmail.com</a></li>
+								<li class="mb-2"><i class="fas fa-phone-square fa-fw fa-lg me-2 "></i><a class="resume-link" href="tel:+821071662354">010 7166 2354</a></li>
+								<li class="mb-2"><i class="fas fa-envelope-square fa-fw fa-lg me-2"></i><a class="resume-link" href="mailto:hoseong0422@gmail.com">hoseong0422@gmail.com</a></li>
 							</ul>
 						</div><!--//resume-contact-->
 					</div><!--//row-->
@@ -46,11 +47,11 @@
 				<div class="resume-intro py-3">
 					<div class="row align-items-center">
 						<div class="col-12 col-md-3 col-xl-2 text-center">
-						    <img class="resume-profile-image mb-3 mb-md-0 me-md-5  ms-md-0 rounded mx-auto" src="assets/images/resume-profile.jpg" alt="image">
+						    <img class="resume-profile-image mb-3 mb-md-0 me-md-5  ms-md-0 rounded mx-auto" src="assets/images/resume-profile.jpg" alt="이호성 프로필 사진">
 						</div>
 						
 						<div class="col text-start">
-							<p class="mb-0">멀티캠퍼스 데이터 엔지니어/사이언스 과정을 수료하며 데이터 분야의 기초를 다졌습니다. 기술지원 직무를 경험하면서 문제를 해결해 나가는 과정에서 큰 보람을 느꼈고, 그 경험이 제 도전 정신의 밑거름이 되었습니다. 저는 실패를 두려워하기보다, 도전을 통해 얻게 되는 배움과 성장을 더 소중히 여기며 한 걸음씩 나아가고 있습니다.</p>
+							<p class="mb-0">데이터 파이프라인의 안정성과 운영 효율을 개선해온 데이터 엔지니어입니다. Kafka Connect와 Airflow 기반 적재 환경을 운영하고, BigQuery 데이터 모델·접근 권한과 사내 MCP를 설계했습니다. 전환 전후의 데이터와 실패 경로를 대조하고, 구현한 기능의 운영 결과와 남은 제약을 함께 기록합니다.</p>
 						</div><!--//col-->
 					</div>
 				</div><!--//resume-intro-->
@@ -71,7 +72,7 @@
 										<ul class="resume-list">
 											<li>Kafka, Kafka Connect, Elasticsearch 기반 로그 적재와 운영 안정화</li>
 											<li>Airflow와 Embulk 배치 운영, GKE 워크로드 리소스 조정</li>
-											<li>BigQuery 분석 프로젝트와 그룹 권한 관리, 사내 MCP 개발</li>
+											<li>BigQuery 카탈로그·분석 마트 설계, 그룹 권한 관리와 사내 MCP 개발</li>
 											<li>PR 변경 이유와 개발 맥락을 기록하는 플랫폼, MCP 검색 도구 구축</li>
 											<li>OpenTelemetry와 ClickStack 기반 관측 환경 구축</li>
 										</ul>
@@ -82,14 +83,16 @@
 							
 							<section class="project-section py-3" aria-labelledby="projects-heading">
 								<h3 id="projects-heading" class="text-uppercase resume-section-heading mb-3">Projects</h3>
+								<p class="small text-muted">프로젝트별 상세 문서에 설계 판단, 공개 코드와 검증 범위를 정리했습니다. 운영 수치는 각 항목에 명시한 기간과 대조 범위를 기준으로 합니다.</p>
 								<div class="item mb-4">
 									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/10-logstash-kafka-connect-migration" class="theme-link">Logstash에서 Kafka Connect로 로그 적재 이관</a></h4>
 									<div class="item-content">
-										<p class="mb-2">VM에 흩어진 Logstash 적재 설정을 GKE의 Kafka Connect와 GitOps로 옮겼습니다. 기존 데이터 형식을 맞추는 Java SMT를 개발하고, 실패 레코드를 DLQ에 보존해 원인 확인 후 재처리하도록 구성했습니다.</p>
+										<p class="mb-2">VM에 흩어진 Logstash 적재 설정을 GKE의 Kafka Connect와 GitOps로 옮기고 있습니다. 기존 형식을 맞추는 Java SMT와 실패 레코드의 DLQ 보존·재처리 경로를 구현했습니다. dev와 운영 BigQuery 전환은 완료했고, 운영 Elasticsearch 본 전환은 진행 중입니다.</p>
 										<ul class="resume-list mb-2">
-											<li>SMT 테스트 685개와 최대 토픽 549만 건 병행 대조로 기존 출력과 정합성 검증</li>
-											<li>7개 장애 시나리오에서 유실 0건, 저장소 문서 중복 0건 확인</li>
+											<li>운영 검증 당시 SMT 테스트 685개와 최대 토픽 549만 건 병행 대조로 기존 출력과 정합성 검증</li>
+											<li>7개 장애 시험에서 유실 0건, 저장소 문서 중복 0건 확인. 같은 문서 ID 덮어쓰기를 포함한 시험 범위의 결과</li>
 										</ul>
+										<p class="small mb-0"><a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/10-logstash-kafka-connect-migration/smt">SMT·테스트 코드</a> · <a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/10-logstash-kafka-connect-migration/helm/kafka-connect">운영 차트</a></p>
 									</div>
 								</div>
 								<div class="item mb-4">
@@ -100,27 +103,18 @@
 											<li>신규 2개를 포함한 DAG 65개로 전환하고 이후 48시간 동안 실패 0건 확인</li>
 											<li>9월 15~16일 비교에서 node-hours 약 10% 감소, 태스크/node-hour 약 37% 증가</li>
 										</ul>
+										<p class="small mb-0"><a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/12-airflow3-migration/code">리소스·Pool 배치 코드</a></p>
 									</div>
 								</div>
 								<div class="item mb-4">
 									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/08-discovery-mcp" class="theme-link">데이터 카탈로그와 리니지 탐색 플랫폼</a></h4>
 									<div class="item-content">
-										<p class="mb-2">BigQuery, MySQL, 배치 설정과 로그 파이프라인 메타데이터를 수집해 데이터의 출처와 사용처를 연결했습니다. Claude에서 검색과 리니지 탐색을 할 수 있도록 Discovery MCP와 MCP Apps UI를 개발했습니다.</p>
+										<p class="mb-2">BigQuery 6개 프로젝트와 MySQL 17개 DB, 적재 설정과 로그 파이프라인을 연결하는 카탈로그를 설계했습니다. 자산의 현재 상태, 컬럼 변경 이력, 리니지 근거와 일별 사용량의 행 단위를 나누고, Discovery MCP에서 검색·탐색하도록 구현했습니다.</p>
 										<ul class="resume-list mb-2">
-											<li>쿼리의 기본 프로젝트를 보정하고 90일치를 재적재해 컬럼 출처 추적률 20.9%에서 88.0%로 개선</li>
+											<li>기본 프로젝트 보정과 90일 재적재로 컬럼 출처 연결률 20.9% → 88.0% 개선. 연결 비율이며 정답률과 구분</li>
 											<li>중단된 파이프라인 4개를 발견해 일부 오류 수정과 리소스 정리, 미사용 예약쿼리 후보 38개 확인</li>
 										</ul>
-									</div>
-								</div>
-								<div class="item mb-4">
-									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/13-development-context" class="theme-link">PR 변경 이유를 기록하고 검색하는 개발 맥락 플랫폼</a></h4>
-									<div class="item-content">
-										<p class="mb-2">머지된 PR의 변경 이유와 결정 이력, 운영 주의사항을 정리하고 동료와 AI 에이전트가 MCP로 검색하는 플랫폼을 설계하고 운영했습니다. 근거가 부족한 내용은 별도로 표시하고, 작성자가 보강할 수 있도록 구성했습니다.</p>
-										<ul class="resume-list mb-2">
-											<li>GitHub PR 수집, 맥락 생성, 검색 UI와 MCP 조회 기능 개발</li>
-											<li>한국어 검색을 개선하고 맥락 66건, 평가 질의 25개에서 Recall@5 0.96, MRR 0.94 확인</li>
-											<li>개인 동의 기반 세션 발췌와 민감값 마스킹, 회사 계정 인증 적용</li>
-										</ul>
+										<p class="small mb-0"><a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/blob/main/projects/08-discovery-mcp/MODELING.md">데이터 모델·재처리 설계</a> · <a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/08-discovery-mcp/collector">수집·변환 코드</a></p>
 									</div>
 								</div>
 								<div class="item mb-4">
@@ -131,6 +125,29 @@
 											<li>운영 프로젝트의 비개발 그룹 BigQuery 롤 29건을 회수하고 승인된 뷰와 데이터셋 ACL로 접근 범위 분리</li>
 											<li>MCP 감사 로그와 BigQuery 실행 정보를 96.2% 매칭해 사용자와 쿼리별 사용량 분석</li>
 										</ul>
+										<p class="small mb-0"><a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/06-ax/mcp">MCP 접근 정책·테스트 코드</a></p>
+									</div>
+								</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/09-claude-metric-monitoring" class="theme-link">Claude 사용량 수집과 의사결정 마트 설계</a></h4>
+									<div class="item-content">
+										<p class="mb-2">Claude Code와 Chat 사용 신호를 모아 ClickHouse의 최근 데이터, GCS Parquet 원본 보관, BigQuery 일배치 마트로 나눴습니다. 사용자·날짜·채널별 사용 강도와 지속성을 집계해 좌석 배정 검토에 쓰도록 구성했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>UTC/KST 기준 차이를 수정하고 원본·GCS·마트의 날짜와 행 수를 교차 대조</li>
+											<li>단일 중앙값 대신 채널별 강도·지속성 기준을 함께 적용. 개인정보가 필요한 검토 결과와 전사 익명 집계 분리</li>
+										</ul>
+									</div>
+								</div>
+								<div class="item mb-4">
+									<h4 class="item-title mb-2"><a href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/13-development-context" class="theme-link">PR 변경 이유를 기록하고 검색하는 개발 맥락 플랫폼</a></h4>
+									<div class="item-content">
+										<p class="mb-2">머지된 PR의 변경 이유와 결정 이력, 운영 주의사항을 정리하고 동료와 AI 에이전트가 MCP로 검색하는 플랫폼을 설계하고 운영했습니다. 근거가 부족한 내용은 별도로 표시하고, 작성자가 보강할 수 있도록 구성했습니다.</p>
+										<ul class="resume-list mb-2">
+											<li>2026-12-08 기준 PR 맥락 534건, 이용자 2명. 조회 1,589건 중 하루 일괄 호출 923건을 제외하면 666건</li>
+											<li>별도 66건 스냅샷·질의 25개에서 Recall@5 0.96, MRR 0.94. 제목 기반 평가 세트의 한계를 함께 기록</li>
+											<li>개인 동의 기반 세션 발췌와 민감값 마스킹, 회사 계정 인증 적용</li>
+										</ul>
+										<p class="small mb-0"><a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/13-development-context/server">서버·검색·테스트 코드</a></p>
 									</div>
 								</div>
 								<div class="item mb-4">
@@ -139,7 +156,7 @@
 										<p class="mb-2">Kubernetes와 VM 27대의 로그, 메트릭, 이벤트를 OpenTelemetry와 ClickStack으로 모았습니다. 운영 스택을 이관하고, 중복 수집과 라벨 오류를 정리하면서 ClickHouse의 메모리 초과와 TTL 삭제 실패 원인을 분석해 조치했습니다.</p>
 										<ul class="resume-list mb-2">
 											<li>로그 중복 적재를 대조 기준 2~3배에서 1배로 줄이고, 매일 실패하던 알림 평가 23개를 조치 후 0개로 개선</li>
-											<li>대시보드 8개와 알림 37개, 운영 인계 문서와 런북 구성</li>
+											<li>2026-11-27 기준 대시보드 8개와 알림 37개, 운영 인계 문서와 런북 구성</li>
 										</ul>
 									</div>
 								</div>
@@ -150,6 +167,7 @@
 										<ul class="resume-list mb-2">
 											<li>File Source로 로테이트 파일을 추적하고 checkpoint, 디스크 버퍼, 종료 유예 시간을 적용해 재시작과 전송 지연에 대비</li>
 										</ul>
+										<p class="small mb-0"><a class="theme-link" href="https://github.com/hoseong0422/data-platform-portfolio/tree/main/projects/01-streaming-log-pipeline/k8s/vector/umbrella">Vector umbrella 차트</a></p>
 									</div>
 								</div>
 								<div class="item mb-4">
@@ -224,7 +242,7 @@
 						<hr>
 						<div class="resume-footer text-center">
 							<ul class="resume-social-list list-inline mx-auto mb-0 d-inline-block text-muted">
-								<li class="list-inline-item mb-lg-0 me-3"><a class="github-link" href="https://hoseong0422.github.io/"><i class="fa-brands fa-github-square fa-2x me-2" data-fa-transform="down-4"></i><span class="d-none d-lg-inline-block text-muted">github.com/hoseong0422</span></a></li>
+								<li class="list-inline-item mb-lg-0 me-3"><a class="github-link" href="https://github.com/hoseong0422"><i class="fa-brands fa-github-square fa-2x me-2" data-fa-transform="down-4"></i><span class="d-none d-lg-inline-block text-muted">github.com/hoseong0422</span></a></li>
 								<li class="list-inline-item mb-lg-0 me-3"><a class="linkdin-link" href="https://www.linkedin.com/in/ho-seong-lee-3260a2167/"><i class="fa-brands fa-linkedin fa-2x me-2" data-fa-transform="down-4"></i><span class="d-none d-lg-inline-block text-muted">linkedin.com/in/ho-seong-lee-3260a2167</span></a></li>
 							</ul>
 						</div><!--//resume-footer-->
